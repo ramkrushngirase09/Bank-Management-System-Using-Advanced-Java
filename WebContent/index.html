@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bank Management</title>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(-45deg, #1a2980, #26d0ce, #7b4397, #e43a15);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    .login-container {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      width: 380px;
+      text-align: center;
+      transform: scale(0.9);
+      opacity: 0;
+      animation: fadeIn 0.6s forwards 0.3s;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.4s ease;
+    }
+    
+    .login-container:hover {
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      transform: scale(0.91);
+    }
+    
+    .user-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      animation: float 4s ease-in-out infinite;
+      background: white;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    .user-icon img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    
+    .user-icon:hover img {
+      transform: scale(1.1);
+    }
+    
+    h1 {
+      margin: 0 0 35px 0;
+      color: #2d3e50;
+      font-size: 30px;
+      font-weight: 600;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(to right, #2980b9, #2c3e50);
+      border-radius: 3px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #4a5568;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s;
+      background-color: rgba(255, 255, 255, 0.9);
+      box-sizing: border-box;
+      color: #2d3748;
+    }
+    
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #2980b9;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.2);
+    }
+    
+    input[type="email"]:hover,
+    input[type="password"]:hover {
+      border-color: #cbd5e0;
+    }
+    
+    .password-container {
+      position: relative;
+    }
+    
+    .password-container button {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 13px;
+      color: #2980b9;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      padding: 5px;
+    }
+    
+    .password-container button:hover {
+      color: #1f6391;
+      text-decoration: underline;
+    }
+    
+    input[type="submit"] {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(to right, #2980b9, #2c3e50);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 15px;
+      letter-spacing: 0.5px;
+    }
+    
+    input[type="submit"]:hover {
+      background: linear-gradient(to right, #2472a4, #243b53);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(41, 128, 185, 0.3);
+    }
+    
+    input[type="submit"]:active {
+      transform: translateY(0);
+    }
+    
+    /* Floating particles background */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+    
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating particles background -->
+  <div class="particles" id="particles"></div>
+  
+  <div class="login-container">
+    <!-- Circular User Icon Container -->
+    <div class="user-icon">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User Icon">
+    </div>
+
+    <h1>Admin Login</h1>
+
+    <form action="LoginAdmin" method="post" id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-container">
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          <button type="button" onclick="togglePassword()">Show</button>
+        </div>
+      </div>
+
+      <input type="submit" value="Login">
+    </form>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      const btn = event.target;
+      if (pwd.type === "password") {
+        pwd.type = "text";
+        btn.innerText = "Hide";
+      } else {
+        pwd.type = "password";
+        btn.innerText = "Show";
+      }
+    }
+    
+    // Create floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 8 + 2;
+        const posX = Math.random() * 100;
+        const duration = Math.random() * 20 + 10;
+        const delay = Math.random() * 10;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+    
+    // Initialize particles
+    createParticles();
+    
+    // Form validation
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      let isValid = true;
+      
+      if (!email.value) {
+        email.style.borderColor = '#e74c3c';
+        setTimeout(() => email.style.borderColor = '#e2e8f0', 1500);
+        isValid = false;
+      }
+      
+      if (!password.value) {
+        password.style.borderColor = '#e74c3c';
+        setTimeout(() => password.style.borderColor = '#e2e8f0', 1500);
+        isValid = false;
+      }
+      
+      if (!isValid) {
+        e.preventDefault();
+      }
+    });
+    
+    // Make sure email field is focusable
+    document.getElementById('email').addEventListener('click', function() {
+      this.focus();
+    });
+  </script>
+</body>
+</html>

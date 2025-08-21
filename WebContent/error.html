@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="ISO-8859-1">
+  <title>Error</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5; /* Static background color */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .error-box {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: slideFade 0.6s ease-out;
+    }
+
+    @keyframes slideFade {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .error-box h3 {
+      color: #e74c3c;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .error-box a {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #2980b9;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .error-box a:hover {
+      background-color: #1f6391;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="error-box">
+    <h3>Oops... something went wrong</h3>
+    <a href="dashboard.html">Go to Dashboard</a>
+  </div>
+</body>
+</html>

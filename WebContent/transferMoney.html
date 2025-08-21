@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="ISO-8859-1">
+  <title>Transfer Money</title>
+</head>
+<body style="margin:0; padding:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e6eef4; display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+  <div style="background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; text-align: center;">
+
+    <h1 style="margin-bottom: 30px; color: #2c3e50;">Transfer Money</h1>
+
+    <form action="TransferMoney" method="post">
+      <input type="text" name="accNo" placeholder="Enter sender's account number"
+             style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; transition: box-shadow 0.3s;"
+             onfocus="this.style.boxShadow='0 0 8px rgba(41, 128, 185, 0.6)'" 
+             onblur="this.style.boxShadow='none'">
+
+      <input type="text" name="tamt" placeholder="Enter amount to transfer"
+             style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; transition: box-shadow 0.3s;"
+             onfocus="this.style.boxShadow='0 0 8px rgba(41, 128, 185, 0.6)'" 
+             onblur="this.style.boxShadow='none'">
+
+      <input type="text" name="receiverAccNo" placeholder="Enter receiver's account number"
+             style="width: 100%; padding: 12px; margin-bottom: 25px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; transition: box-shadow 0.3s;"
+             onfocus="this.style.boxShadow='0 0 8px rgba(41, 128, 185, 0.6)'" 
+             onblur="this.style.boxShadow='none'">
+
+      <input type="submit" value="Transfer"
+             style="width: 100%; padding: 12px; background-color: #2980b9; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s;"
+             onmouseover="this.style.backgroundColor='#1f6391'" 
+             onmouseout="this.style.backgroundColor='#2980b9'">
+    </form>
+
+  </div>
+
+</body>
+</html>
